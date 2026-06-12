@@ -1,0 +1,59 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using MilitaryShooter.Core;
+using System.Drawing;
+using EZInput;
+
+namespace MilitaryShooter.Entities
+{
+    public class Player : GameObject
+    {
+        public int Speed { get; set; } = 6;
+        private Image sprite;
+
+        // Pass coordinates and size up to the GameObject base class
+        public Player(int startX, int startY, Image playerSprite)
+            : base(startX, startY, 49, 41)
+        {
+            this.sprite = playerSprite;
+        }
+
+        // The player updates its position based on user input
+        public override void Update(float deltaTime)
+        {
+            // Use Win32 GetAsyncKeyState to check keys
+            if (NativeMethods.IsKeyDown(Keys.W) || NativeMethods.IsKeyDown(Keys.Up)) Y -= Speed;
+            if (NativeMethods.IsKeyDown(Keys.S) || NativeMethods.IsKeyDown(Keys.Down)) Y += Speed;
+            if (NativeMethods.IsKeyDown(Keys.A) || NativeMethods.IsKeyDown(Keys.Left)) X -= Speed;
+            if (NativeMethods.IsKeyDown(Keys.D) || NativeMethods.IsKeyDown(Keys.Right)) X += Speed;
+        }
+
+        public override void Draw(Graphics g, Camera camera)
+        {
+            if (sprite != null)
+            {
+                PointF screen = camera.WorldToScreen(X, Y);
+                g.DrawImage(sprite, screen.X, screen.Y, Width, Height);
+            }
+            else
+            {
+                PointF screen = camera.WorldToScreen(X, Y);
+                g.FillRectangle(Brushes.Red, screen.X, screen.Y, Width, Height);
+            }
+        }
+
+        private static class NativeMethods
+        {
+            [System.Runtime.InteropServices.DllImport("user32.dll")]
+            private static extern short GetAsyncKeyState(System.Int32 vKey);
+
+            public static bool IsKeyDown(Keys key)
+            {
+                return (GetAsyncKeyState((int)key) & 0x8000) != 0;
+            }
+        }
+    }
+}

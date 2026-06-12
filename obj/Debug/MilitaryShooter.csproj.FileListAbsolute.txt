@@ -1,0 +1,13 @@
+D:\Projects\OOP Final\MilitaryShooter\bin\Debug\MilitaryShooter.exe.config
+D:\Projects\OOP Final\MilitaryShooter\bin\Debug\MilitaryShooter.exe
+D:\Projects\OOP Final\MilitaryShooter\bin\Debug\MilitaryShooter.pdb
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\MilitaryShooter.csproj.AssemblyReference.cache
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\MilitaryShooter.Properties.Resources.resources
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\MilitaryShooter.csproj.GenerateResource.cache
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\MilitaryShooter.csproj.CoreCompileInputs.cache
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\MilitaryShooter.exe
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\MilitaryShooter.pdb
+D:\Projects\OOP Final\MilitaryShooter\bin\Debug\EZInput.dll
+D:\Projects\OOP Final\MilitaryShooter\bin\Debug\EZInput.xml
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\Military.4CCD4B3A.Up2Date
+D:\Projects\OOP Final\MilitaryShooter\obj\Debug\MilitaryShooter.Forms.GameForm.resources

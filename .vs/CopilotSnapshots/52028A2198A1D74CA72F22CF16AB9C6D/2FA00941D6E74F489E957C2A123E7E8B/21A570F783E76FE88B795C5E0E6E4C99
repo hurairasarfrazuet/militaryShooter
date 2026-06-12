@@ -1,0 +1,76 @@
+﻿using MilitaryShooter.Core;
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Windows.Forms;
+using MilitaryShooter.Entities;
+
+namespace MilitaryShooter.Forms
+{
+    public partial class GameForm : Form
+    {
+        private Timer gameTimer;
+        private Camera camera;
+        private Image backgroundMap;
+
+        // Managing all entities uniformly
+        private Player player;
+        private List<GameObject> gameObjects;
+
+        public GameForm()
+        {
+            InitializeComponent();
+            this.DoubleBuffered = true;
+            this.Size = new Size(800, 600);
+
+            backgroundMap = Properties.Resources.tilesheet_complete_2X;
+            camera = new Camera();
+            gameObjects = new List<GameObject>();
+
+            // Instantiate player and add it to our tracking collection
+            player = new Player(400, 300, Properties.Resources.soldier);
+            gameObjects.Add(player);
+
+            // Setting up game loop
+            gameTimer = new Timer();
+            gameTimer.Interval = 16;
+            gameTimer.Tick += GameLoop;
+            gameTimer.Start();
+        }
+
+        private void GameLoop(object sender, EventArgs e)
+        {
+            // 1. Update all game objects seamlessly
+            foreach (var obj in gameObjects)
+            {
+                obj.Update();
+            }
+
+            // 2. Camera follows player
+            camera.Follow(player, this.ClientSize);
+
+            // 3. Render frame
+            this.Invalidate();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            Graphics g = e.Graphics;
+            g.Clear(Color.Black);
+
+            // Draw Background map
+            if (backgroundMap != null)
+            {
+                Point mapScreenPos = camera.ToScreenPosition(new Point(0, 0));
+                g.DrawImage(backgroundMap, mapScreenPos.X, mapScreenPos.Y, backgroundMap.Width, backgroundMap.Height);
+            }
+
+            // Draw all game objects polymorphicly
+            foreach (var obj in gameObjects)
+            {
+                obj.Draw(g, camera);
+            }
+        }
+    }
+}

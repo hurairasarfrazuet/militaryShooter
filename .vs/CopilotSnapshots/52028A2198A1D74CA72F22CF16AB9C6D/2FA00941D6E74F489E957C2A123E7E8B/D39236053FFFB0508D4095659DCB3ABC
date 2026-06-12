@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using MilitaryShooter.Core;
+using System.Drawing;
+using EZInput;
+
+namespace MilitaryShooter.Entities
+{
+    public class Player : GameObject
+    {
+        public int Speed { get; set; } = 6;
+
+        // Pass coordinates, size, and image up to the GameObject base class
+        public Player(int startX, int startY, Image playerSprite)
+            : base(startX, startY, 49, 41, playerSprite)
+        {
+        }
+
+        // The player updates its position based on user input
+        public override void Update()
+        {
+            if (Keyboard.IsKeyPressed(Key.W) || Keyboard.IsKeyPressed(Key.UpArrow)) WorldPosition.Y -= Speed;
+            if (Keyboard.IsKeyPressed(Key.S) || Keyboard.IsKeyPressed(Key.DownArrow)) WorldPosition.Y += Speed;
+            if (Keyboard.IsKeyPressed(Key.A) || Keyboard.IsKeyPressed(Key.LeftArrow)) WorldPosition.X -= Speed;
+            if (Keyboard.IsKeyPressed(Key.D) || Keyboard.IsKeyPressed(Key.RightArrow)) WorldPosition.X += Speed;
+        }
+    }
+}
